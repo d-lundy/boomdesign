@@ -78,6 +78,7 @@ fn everything_can_be_seen() {
                 }
                 check("chosen on control", c.chosen, over(c.control, surface), 3.0);
             }
+            check("hint", c.hint, surface, 4.5);
             check("error", c.error, surface, 4.5);
             check("good", c.good, surface, 3.0);
             check("edge", c.edge, surface, 3.0);

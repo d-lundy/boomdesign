@@ -129,6 +129,8 @@ palette! {
     raised: solid(0xffffff), solid(0x2a2a30);
     text: solid(0x18181b), solid(0xf4f4f6);
     quiet: solid(0x5a5a64), solid(0xb8b8c2);
+    /// What an empty field says about itself.
+    hint: solid(0x5a5a64), solid(0xb8b8c2);
     /// Text and icons of what can't be used now.
     disabled: veil(0x18181b, 0.4), veil(0xf4f4f6, 0.4);
     /// See-through, like `hover` and `line`, so that they look the same on all surfaces.
@@ -178,6 +180,7 @@ impl Palette {
             raised: solid(ground),
             text: solid(text),
             quiet: solid(text),
+            hint: solid(gray),
             disabled: solid(gray),
             control: veil(text, 0.10),
             hover: veil(text, 0.20),
