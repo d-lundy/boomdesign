@@ -18,6 +18,6 @@ boomdesign = { git = "https://github.com/d-lundy/boomdesign", tag = "v0.3.1" }
 1. Change `design.md` and `src/lib.rs` together, and run `cargo test`.
 2. Raise the version in `Cargo.toml`: the last number for a changed value, the middle one if an app has to change its code.
 3. Merge, then tag that commit: `git tag v0.1.1 && git push origin v0.1.1`. Never move a tag.
-4. Move both apps to the new tag. Look at both in light and dark before merging.
+4. Move both apps to the new tag. Look at both in light, dark and a contrast theme before merging.
 
 Something belongs here only if both apps use it as it is.
