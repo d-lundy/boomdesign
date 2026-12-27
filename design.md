@@ -27,11 +27,14 @@ Use the role, never a hex value in a view.
 | `raised` | `ffffff` | `2a2a30` | cards, menus, sheets, floating panels |
 | `text` | `18181b` | `f4f4f6` | text and icons |
 | `quiet` | `5a5a64` | `b8b8c2` | labels, notes, columns, shortcuts |
+| `disabled` | `18181b` at 40% | `f4f4f6` at 40% | text and icons of what can't be used now |
 | `control` | `18181b` at 7% | white at 10% | gray buttons, tracks |
 | `hover` | `18181b` at 12% | white at 14% | gray buttons under the pointer, the chosen menu item |
 | `line` | `18181b` at 12% | white at 13% | between areas, around cards |
 | `edge` | `8a8a96` | `777784` | around text fields and empty check marks |
+| `outline` | none | none | 1 px around what `control` fills: gray buttons, the track of choices |
 | `chosen` | `ffffff` | `63636f` | the choice that is on, in a row of choices |
+| `on_chosen` | `18181b` | `f4f4f6` | text on `chosen` |
 | `accent` | `2563eb` | `2f6feb` | the main button, check marks and switches that are on |
 | `on_accent` | `ffffff` | `ffffff` | on `accent` and `danger` |
 | `knob` | `ffffff` | `ffffff` | the knob of a switch |
@@ -43,7 +46,8 @@ Use the role, never a hex value in a view.
 | `good` | `15803d` | `4ade80` | the icon of something that worked |
 
 - `control`, `hover` and `line` are see-through, so they are equally visible on every surface.
-- Behind a sheet: black at 40%. Something that can't be used now: 40% opacity.
+- Behind a sheet: black at 40%.
+- Something that can't be used now: the whole of it at 40% opacity, which is what `disabled` is for its text.
 - The brand gradient goes from `5b9bff` to `2360e0`. Only for the app icons, the mark in a title bar,
   the large tile on a start screen and progress. What lies on it is white.
 
@@ -53,14 +57,21 @@ Some people need the colors they chose in Windows. With a contrast theme, only i
 
 | From the theme | Roles |
 | --- | --- |
-| ground | `window`, `list`, `raised`, `chosen`, `knob` |
-| text | `text`, `quiet`, `line`, `edge`, `error`, `good` |
+| ground | `window`, `list`, `raised`, `knob` |
+| text | `text`, `quiet`, `line`, `edge`, `outline`, `error`, `good` |
 | text at 10% | `control` |
 | text at 20% | `hover` |
-| marked | `accent`, `focus`, `selected`, `danger` |
-| on marked | `on_accent`, `on_selected` |
+| marked | `accent`, `focus`, `selected`, `chosen`, `danger` |
+| on marked | `on_accent`, `on_selected`, `on_chosen` |
+| gray | `disabled` |
 
 - On `selected`, everything is `on_selected`, also notes and icons.
+- Where someone is has to stand out: the menu item under the pointer or the keyboard, the page that is
+  open in Settings, and an icon button or tool that is on, are `selected`.
+- Something that can't be used now has everything in `disabled`, also its `outline`, and no opacity. A main
+  button loses its fill then, and looks like a gray one that can't be used.
+- The ring around what is filled with `accent`, `danger` or `selected` has two lines: `text` outside, and
+  `on_selected` inside.
 - The brand gradient is `accent`. Kinds of files have no color of their own.
 - A place where files can be dropped is `selected` at 25%, so that what is on it can still be read.
 - A window follows at once when the theme changes.
@@ -98,15 +109,16 @@ have 8.
 
 Every one has a role and a name for screen readers, can be reached with Tab and pressed with Return
 or Space, and shows its focus with a **2 px ring in `focus`** (`text` on the main button). The ring's
-place is always there, as a transparent border, so nothing moves.
+place is always there, as a transparent border, so nothing moves. An `outline` lies in the outer half of
+that place, and the ring covers it.
 
 | Control | Looks like |
 | --- | --- |
-| Button | 32 high, 12 + 2 at the sides, corner 8, medium. Gray `control`, `hover` under the pointer. The main one is `accent` with `on_accent`, 85% under the pointer. |
+| Button | 32 high, 12 + 2 at the sides, corner 8, medium. Gray `control` with an `outline`, `hover` under the pointer. The main one is `accent` with `on_accent`, 85% under the pointer. |
 | Icon button | 32 × 32, icon 16, no fill, `hover` under the pointer. Always with a tooltip. |
 | Text button | 24 high, `quiet`, `control` and `text` under the pointer. For what few people need. |
 | Text field | 32 high, `list` inside, 1 px `edge`, with focus 2 px `focus`. An icon at its start is 16 and `quiet`. The hint is `quiet`. |
-| Choices (2 to 5) | One 32 high track in `control` with 3 px space. The one that is on: `chosen`, shadow `sm`, medium. The others: `quiet`. Tab goes to the group, arrows go through it. |
+| Choices (2 to 5) | One 32 high track in `control` with an `outline` and 3 px space. The one that is on: `chosen` with `on_chosen`, shadow `sm`, medium. The others: `quiet`. Tab goes to the group, arrows go through it. |
 | Check mark | 16 × 16, corner 4, `edge`. On: `accent` with a 12 px check. For options in a sheet. |
 | Switch | 36 × 20, round, knob 16. On: `accent`; off: `edge`; the knob is `knob`. For settings that take effect at once. |
 | Tooltip | `raised`, `line`, corner 6, shadow `sm`, `SMALL`, 8 and 4 px space. Says what the button does, with its shortcut in `quiet` if it has one. None while the button's own menu is open. |

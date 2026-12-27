@@ -63,6 +63,8 @@ const fn veil(rgb: u32, alpha: f32) -> Color {
     Color { rgb, alpha }
 }
 
+const NOTHING: Color = veil(0, 0.0);
+
 /// The colors of a contrast theme of Windows, each as in `0xrrggbb`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Theme {
@@ -74,23 +76,26 @@ pub struct Theme {
     pub marked: u32,
     /// `COLOR_HIGHLIGHTTEXT`
     pub on_marked: u32,
+    /// `COLOR_GRAYTEXT`
+    pub gray: u32,
 }
 
 impl Theme {
-    const fn new([ground, text, marked, on_marked]: [u32; 4]) -> Self {
+    const fn new([ground, text, marked, on_marked, gray]: [u32; 5]) -> Self {
         Self {
             ground,
             text,
             marked,
             on_marked,
+            gray,
         }
     }
 
     /// The four that come with Windows 11, for tests.
-    pub const AQUATIC: Self = Self::new([0x202020, 0xffffff, 0x8ee3f0, 0x263b50]);
-    pub const DESERT: Self = Self::new([0xfffaef, 0x3d3d3d, 0x903909, 0xfff5e3]);
-    pub const DUSK: Self = Self::new([0x2d3236, 0xffffff, 0xa1bfde, 0x212d3b]);
-    pub const NIGHT_SKY: Self = Self::new([0x000000, 0xffffff, 0xd6b4fd, 0x2b2b2b]);
+    pub const AQUATIC: Self = Self::new([0x202020, 0xffffff, 0x8ee3f0, 0x263b50, 0xa6a6a6]);
+    pub const DESERT: Self = Self::new([0xfffaef, 0x3d3d3d, 0x903909, 0xfff5e3, 0x676767]);
+    pub const DUSK: Self = Self::new([0x2d3236, 0xffffff, 0xa1bfde, 0x212d3b, 0xa6a6a6]);
+    pub const NIGHT_SKY: Self = Self::new([0x000000, 0xffffff, 0xd6b4fd, 0x2b2b2b, 0xa6a6a6]);
 }
 
 macro_rules! palette {
@@ -124,6 +129,8 @@ palette! {
     raised: solid(0xffffff), solid(0x2a2a30);
     text: solid(0x18181b), solid(0xf4f4f6);
     quiet: solid(0x5a5a64), solid(0xb8b8c2);
+    /// Text and icons of what can't be used now.
+    disabled: veil(0x18181b, 0.4), veil(0xf4f4f6, 0.4);
     /// See-through, like `hover` and `line`, so that they look the same on all surfaces.
     control: veil(0x18181b, 0.07), veil(0xffffff, 0.10);
     hover: veil(0x18181b, 0.12), veil(0xffffff, 0.14);
@@ -131,8 +138,11 @@ palette! {
     line: veil(0x18181b, 0.12), veil(0xffffff, 0.13);
     /// Around what can be filled in, so that it is easy to see.
     edge: solid(0x8a8a96), solid(0x777784);
+    /// Around what `control` fills, where that alone would be too faint.
+    outline: NOTHING, NOTHING;
     /// The one of several choices that is on.
     chosen: solid(0xffffff), solid(0x63636f);
+    on_chosen: solid(0x18181b), solid(0xf4f4f6);
     accent: solid(0x2563eb), solid(0x2f6feb);
     on_accent: solid(0xffffff), solid(0xffffff);
     /// The knob of a switch, on `accent` and on `edge`.
@@ -160,6 +170,7 @@ impl Palette {
             text,
             marked,
             on_marked,
+            gray,
         } = theme;
         Self {
             window: solid(ground),
@@ -167,11 +178,14 @@ impl Palette {
             raised: solid(ground),
             text: solid(text),
             quiet: solid(text),
+            disabled: solid(gray),
             control: veil(text, 0.10),
             hover: veil(text, 0.20),
             line: solid(text),
             edge: solid(text),
-            chosen: solid(ground),
+            outline: solid(text),
+            chosen: solid(marked),
+            on_chosen: solid(on_marked),
             accent: solid(marked),
             on_accent: solid(on_marked),
             knob: solid(ground),
