@@ -27,6 +27,7 @@ Use the role, never a hex value in a view.
 | `raised` | `ffffff` | `2a2a30` | cards, menus, sheets, floating panels |
 | `text` | `18181b` | `f4f4f6` | text and icons |
 | `quiet` | `5a5a64` | `b8b8c2` | labels, notes, columns, shortcuts |
+| `hint` | `5a5a64` | `b8b8c2` | what an empty field says about itself |
 | `disabled` | `18181b` at 40% | `f4f4f6` at 40% | text and icons of what can't be used now |
 | `control` | `18181b` at 7% | white at 10% | gray buttons, tracks |
 | `hover` | `18181b` at 12% | white at 14% | gray buttons under the pointer, the chosen menu item |
@@ -63,7 +64,7 @@ Some people need the colors they chose in Windows. With a contrast theme, only i
 | text at 20% | `hover` |
 | marked | `accent`, `focus`, `selected`, `chosen`, `danger` |
 | on marked | `on_accent`, `on_selected`, `on_chosen` |
-| gray | `disabled` |
+| gray | `hint`, `disabled` |
 
 - On `selected`, everything is `on_selected`, also notes and icons.
 - Where someone is has to stand out: the menu item under the pointer or the keyboard, the page that is
@@ -118,7 +119,7 @@ that place, and the ring covers it.
 | Button | 32 high, 12 + 2 at the sides, corner 8, medium. Gray `control` with an `outline`, `hover` under the pointer. The main one is `accent` with `on_accent`, 85% under the pointer. |
 | Icon button | 32 × 32, icon 16, no fill, `hover` under the pointer. Always with a tooltip. |
 | Text button | 24 high, `quiet`, `control` and `text` under the pointer. For what few people need. |
-| Text field | 32 high, `list` inside, 1 px `edge`, with focus 2 px `focus`. An icon at its start is 16 and `quiet`. The hint is `quiet`. |
+| Text field | 32 high, `list` inside, 1 px `edge`, with focus 2 px `focus`. An icon at its start is 16 and `quiet`. What it says while it is empty is `hint`, so that it doesn't look like something typed. |
 | Choices (2 to 5) | One 32 high track in `control` with an `outline` and 3 px space. The one that is on: `chosen` with `on_chosen`, shadow `sm`, medium. The others: `quiet`. Tab goes to the group, arrows go through it. |
 | Check mark | 16 × 16, corner 4, `edge`. On: `accent` with a 12 px check. For options in a sheet. |
 | Switch | 36 × 20, round, knob 16. On: `accent`; off: `edge`; the knob is `knob`. For settings that take effect at once. |
