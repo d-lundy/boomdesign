@@ -16,8 +16,11 @@ fn table(headings: &str) -> Vec<Vec<&'static str>> {
     rows
 }
 
-/// Reads "`2563eb`", "`18181b` at 7%" and "white at 10%".
+/// Reads "`2563eb`", "`18181b` at 7%", "white at 10%" and "none".
 fn color(cell: &str) -> Color {
+    if cell == "none" {
+        return Color { rgb: 0, alpha: 0.0 };
+    }
     let (rgb, percent) = cell.split_once(" at ").unwrap_or((cell, "100%"));
     let rgb = if rgb == "white" {
         "ffffff"
@@ -46,12 +49,13 @@ fn colors() {
 
 #[test]
 fn contrast_themes() {
-    // Four that differ, so that none can be mistaken for another.
+    // All differ, so that none can be mistaken for another.
     let palette = Palette::of_theme(Theme {
         ground: 1,
         text: 2,
         marked: 3,
         on_marked: 4,
+        gray: 5,
     });
     let mut said = Vec::new();
     for row in table("| From the theme | Roles |") {
@@ -61,7 +65,7 @@ fn contrast_themes() {
             Some(_) => panic!("{}", row[0]),
             None => (row[0], 1.0),
         };
-        let names = ["ground", "text", "marked", "on marked"];
+        let names = ["ground", "text", "marked", "on marked", "gray"];
         let rgb = 1 + names.iter().position(|name| *name == from).unwrap() as u32;
         let roles = row[1].split(", ").map(|role| role.trim_matches('`'));
         said.extend(roles.map(|role| (role, Color { rgb, alpha })));

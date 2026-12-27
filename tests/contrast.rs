@@ -65,6 +65,18 @@ fn everything_can_be_seen() {
                     ..c.selected
                 };
                 check("text on drop", c.text, over(drop, surface), 4.5);
+                // Where something is, and where someone is.
+                check("outline", c.outline, surface, 3.0);
+                check("disabled", c.disabled, surface, 4.5);
+                for (name, fill) in [
+                    ("selected", c.selected),
+                    ("chosen", c.chosen),
+                    ("accent", c.accent),
+                    ("danger", c.danger),
+                ] {
+                    check(name, fill, surface, 3.0);
+                }
+                check("chosen on control", c.chosen, over(c.control, surface), 3.0);
             }
             check("error", c.error, surface, 4.5);
             check("good", c.good, surface, 3.0);
@@ -72,7 +84,7 @@ fn everything_can_be_seen() {
         }
         for (name, top, below, least) in [
             ("on_selected on selected", c.on_selected, c.selected, 4.5),
-            ("text on chosen", c.text, c.chosen, 4.5),
+            ("on_chosen on chosen", c.on_chosen, c.chosen, 4.5),
             ("on_accent on accent", c.on_accent, c.accent, 4.5),
             ("on_accent on danger", c.on_accent, c.danger, 4.5),
             ("knob on accent", c.knob, c.accent, 3.0),
