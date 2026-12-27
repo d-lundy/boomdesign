@@ -1,0 +1,11 @@
+[package]
+name = "boomdesign"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+description = "The colors, sizes and times that boomzip and boomrust share"
+license = "MIT"
+repository = "https://github.com/d-lundy/boomdesign"
+
+# No libraries, so that it fits any version of GPUI and adds nothing to the apps.

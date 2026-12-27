@@ -1,0 +1,121 @@
+//! The colors, sizes and times that boomzip and boomrust share. `design.md` says when to use
+//! which, and `tests/page.rs` checks that it has the same values.
+//!
+//! These are plain numbers. Each app turns them into what its version of GPUI wants.
+#![no_std]
+#![forbid(unsafe_code)]
+
+use core::time::Duration;
+
+/// Text: notes and columns, everything else, the title of a sheet or page, and one line on a
+/// start screen.
+pub const SMALL: f32 = 12.0;
+pub const BODY: f32 = 13.0;
+pub const TITLE: f32 = 16.0;
+pub const HERO: f32 = 20.0;
+
+/// Corners: check marks, what lies in a control, controls and rows, and cards.
+pub const MARK_CORNER: f32 = 4.0;
+pub const INNER_CORNER: f32 = 6.0;
+pub const CORNER: f32 = 8.0;
+pub const CARD_CORNER: f32 = 12.0;
+
+/// Heights: everything that can be pressed, the quiet buttons that are only text, and the bar at
+/// the top of a window.
+pub const CONTROL: f32 = 32.0;
+pub const SMALL_CONTROL: f32 = 24.0;
+pub const BAR: f32 = 52.0;
+
+/// Icons: next to small text, in controls, before a message, and in an empty place.
+pub const TINY_ICON: f32 = 12.0;
+pub const ICON: f32 = 16.0;
+pub const STATUS_ICON: f32 = 20.0;
+pub const EMPTY_ICON: f32 = 32.0;
+
+/// The space between and inside of things. 1 is for borders, and 6 only evens out a ring.
+pub const SPACES: [f32; 9] = [1.0, 2.0, 4.0, 6.0, 8.0, 12.0, 16.0, 20.0, 24.0];
+
+/// How long a movement takes: only fading in, coming up, going to the side, and growing.
+pub const FADE: Duration = Duration::from_millis(200);
+pub const RISE: Duration = Duration::from_millis(240);
+pub const SLIDE: Duration = Duration::from_millis(260);
+pub const GROW: Duration = Duration::from_millis(600);
+
+/// The two ends of the blue in the app icons. What is drawn on it is white.
+pub const BRAND: [u32; 2] = [0x5b9bff, 0x2360e0];
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Color {
+    /// As in `0xrrggbb`.
+    pub rgb: u32,
+    /// From 0, which can't be seen, to 1.
+    pub alpha: f32,
+}
+
+const fn solid(rgb: u32) -> Color {
+    Color { rgb, alpha: 1.0 }
+}
+
+/// What lies over something else and lets it through.
+const fn veil(rgb: u32, alpha: f32) -> Color {
+    Color { rgb, alpha }
+}
+
+macro_rules! palette {
+    ($($(#[$about:meta])* $role:ident: $light:expr, $dark:expr;)*) => {
+        /// Everything a window is painted with.
+        #[derive(Clone, Copy, Debug, PartialEq)]
+        pub struct Palette {
+            $($(#[$about])* pub $role: Color,)*
+        }
+
+        pub const LIGHT: Palette = Palette { $($role: $light,)* };
+        pub const DARK: Palette = Palette { $($role: $dark,)* };
+
+        impl Palette {
+            /// The names of all roles, in the order of `colors`.
+            pub const ROLES: &[&str] = &[$(stringify!($role),)*];
+
+            pub fn colors(&self) -> impl Iterator<Item = Color> {
+                [$(self.$role,)*].into_iter()
+            }
+        }
+    };
+}
+
+palette! {
+    /// Behind the bars, and behind a picture that is edited.
+    window: solid(0xf6f6f8), solid(0x1f1f23);
+    /// Behind content and in text fields.
+    list: solid(0xffffff), solid(0x18181b);
+    /// Cards, menus, sheets and panels, which lie above the rest.
+    raised: solid(0xffffff), solid(0x2a2a30);
+    text: solid(0x18181b), solid(0xf4f4f6);
+    quiet: solid(0x5a5a64), solid(0xb8b8c2);
+    /// See-through, like `hover` and `line`, so that they look the same on all surfaces.
+    control: veil(0x18181b, 0.07), veil(0xffffff, 0.10);
+    hover: veil(0x18181b, 0.12), veil(0xffffff, 0.14);
+    /// Between areas and around cards.
+    line: veil(0x18181b, 0.12), veil(0xffffff, 0.13);
+    /// Around what can be filled in, so that it is easy to see.
+    edge: solid(0x8a8a96), solid(0x777784);
+    /// The one of several choices that is on.
+    chosen: solid(0xffffff), solid(0x63636f);
+    accent: solid(0x2563eb), solid(0x2f6feb);
+    on_accent: solid(0xffffff), solid(0xffffff);
+    /// The knob of a switch, on `accent` and on `edge`.
+    knob: solid(0xffffff), solid(0xffffff);
+    /// Around what the keyboard would press.
+    focus: solid(0x2563eb), solid(0x7db0ff);
+    selected: solid(0xdce8fe), solid(0x233a66);
+    error: solid(0xb3261e), solid(0xff8a80);
+    /// For buttons that take something away.
+    danger: solid(0xc62828), solid(0xc93a34);
+    good: solid(0x15803d), solid(0x4ade80);
+}
+
+impl Palette {
+    pub const fn of(is_dark: bool) -> Self {
+        if is_dark { DARK } else { LIGHT }
+    }
+}
