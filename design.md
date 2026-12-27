@@ -37,6 +37,7 @@ Use the role, never a hex value in a view.
 | `knob` | `ffffff` | `ffffff` | the knob of a switch |
 | `focus` | `2563eb` | `7db0ff` | the ring around what the keyboard would press |
 | `selected` | `dce8fe` | `233a66` | selected rows, and a place where files can be dropped |
+| `on_selected` | `18181b` | `f4f4f6` | text and icons on `selected`. Notes there stay `quiet` |
 | `error` | `b3261e` | `ff8a80` | text and icons that say what went wrong |
 | `danger` | `c62828` | `c93a34` | the main button when it takes something away |
 | `good` | `15803d` | `4ade80` | the icon of something that worked |
@@ -45,6 +46,24 @@ Use the role, never a hex value in a view.
 - Behind a sheet: black at 40%. Something that can't be used now: 40% opacity.
 - The brand gradient goes from `5b9bff` to `2360e0`. Only for the app icons, the mark in a title bar,
   the large tile on a start screen and progress. What lies on it is white.
+
+### Contrast themes of Windows
+
+Some people need the colors they chose in Windows. With a contrast theme, only its own colors are used:
+
+| From the theme | Roles |
+| --- | --- |
+| ground | `window`, `list`, `raised`, `chosen`, `knob` |
+| text | `text`, `quiet`, `line`, `edge`, `error`, `good` |
+| text at 10% | `control` |
+| text at 20% | `hover` |
+| marked | `accent`, `focus`, `selected`, `danger` |
+| on marked | `on_accent`, `on_selected` |
+
+- On `selected`, everything is `on_selected`, also notes and icons.
+- The brand gradient is `accent`. Kinds of files have no color of their own.
+- A place where files can be dropped is `selected` at 25%, so that what is on it can still be read.
+- A window follows at once when the theme changes.
 
 ## Text
 
@@ -63,10 +82,10 @@ Quiet text is `quiet` or `SMALL`, often both. Nothing is smaller than 12.
 
 | What | Values |
 | --- | --- |
-| Space | 1, 2, 4, 6, 8, 12, 16, 20, 24. 1 is only for borders, and 6 for evening out a 2 px ring. |
+| Space | 1, 2, 4, 6, 8, 12, 16, 20, 24. 1 is for borders and right beside them, and 6 for evening out a 2 px ring. |
 | Corners | `MARK_CORNER` 4 check marks · `INNER_CORNER` 6 what lies in a control, tiles, text buttons, tooltips · `CORNER` 8 buttons, fields, rows, menu items · `CARD_CORNER` 12 cards, menus, sheets, panels |
 | Heights | `CONTROL` 32 buttons, fields, choices · `SMALL_CONTROL` 24 text buttons · `BAR` 52 the bar at the top · menu item 28 · row 34 · column heads 28 |
-| Icons | `TINY_ICON` 12 in small text and check marks · `ICON` 16 in controls and tiles · `STATUS_ICON` 20 before a message · `EMPTY_ICON` 32 in an empty place |
+| Icons | `TINY_ICON` 12 in small text and check marks · `ICON` 16 in controls and tiles · `STATUS_ICON` 20 before a message and in a list of tools · `EMPTY_ICON` 32 in an empty place |
 | Shadows | `sm` the choice that is on, tooltips · `lg` menus and floating panels · `xl` sheets |
 
 **Everything lines up 16 px from the edge of the window**: titles, column heads, the tiles in rows,
@@ -107,7 +126,8 @@ place is always there, as a transparent border, so nothing moves.
 | Progress | 6 px, round, brand gradient on `control`. How far and how long at the right, in `SMALL` and `quiet`. |
 | Empty place | Icon 32 at 60%, a sentence in `quiet`, and a button if something can be done. |
 | Floating panel | `raised`, `line`, corner 12, 4 px inside, 2 px between buttons, shadow `lg`. |
-| Settings | Pages at the left on `window`, content on `list`. Groups are cards with a `line`; each row is at least 48 high and has its name, a `SMALL` note, and the control at the right. The version and updates are on the first page. |
+| Settings | Pages at the left on `window`, content on `list`. Groups are cards with a `line`; each row is at least 48 high and has its name, a `SMALL` note, and the control at the right. The version and updates are together in one place. |
+| List of tools | One card. Each row has the icon of the tool, `STATUS_ICON`, in `focus` when it is on and `quiet` when it is off; then 12 px, its name, a `SMALL` note, and a switch. |
 | Keys | Caps in `raised` with a `line`, corner 6, medium. |
 
 A tool that is on, in a floating panel, is filled with `control` and its icon is `accent` (`focus` in
@@ -146,8 +166,7 @@ Hover and focus change at once.
 ## Can everyone use it?
 
 - Text has a contrast of at least 4.5, and rings, field edges and status icons at least 3, on every
-  surface and in both looks. `everything_can_be_seen` in [tests/contrast.rs](tests/contrast.rs) checks it.
-- With a contrast theme of Windows, its own colors replace all of these.
+  surface and in both looks and in the contrast themes of Windows 11. `everything_can_be_seen` in [tests/contrast.rs](tests/contrast.rs) checks it.
 - Color never says something alone. There is always a word or an icon too.
 - Everything works with the keyboard. Tab stays inside a sheet or menu, and Escape closes it. What can be
   dragged can also be cut and pasted, or has a button.

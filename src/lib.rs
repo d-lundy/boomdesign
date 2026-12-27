@@ -26,13 +26,15 @@ pub const CONTROL: f32 = 32.0;
 pub const SMALL_CONTROL: f32 = 24.0;
 pub const BAR: f32 = 52.0;
 
-/// Icons: next to small text, in controls, before a message, and in an empty place.
+/// Icons: next to small text, in controls, before a message or a tool in a list of tools, and in an
+/// empty place.
 pub const TINY_ICON: f32 = 12.0;
 pub const ICON: f32 = 16.0;
 pub const STATUS_ICON: f32 = 20.0;
 pub const EMPTY_ICON: f32 = 32.0;
 
-/// The space between and inside of things. 1 is for borders, and 6 only evens out a ring.
+/// The space between and inside of things. 1 is for borders and right beside them, and 6
+/// only evens out a ring.
 pub const SPACES: [f32; 9] = [1.0, 2.0, 4.0, 6.0, 8.0, 12.0, 16.0, 20.0, 24.0];
 
 /// How long a movement takes: only fading in, coming up, going to the side, and growing.
@@ -59,6 +61,36 @@ const fn solid(rgb: u32) -> Color {
 /// What lies over something else and lets it through.
 const fn veil(rgb: u32, alpha: f32) -> Color {
     Color { rgb, alpha }
+}
+
+/// The colors of a contrast theme of Windows, each as in `0xrrggbb`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Theme {
+    /// `COLOR_WINDOW`
+    pub ground: u32,
+    /// `COLOR_WINDOWTEXT`
+    pub text: u32,
+    /// `COLOR_HIGHLIGHT`
+    pub marked: u32,
+    /// `COLOR_HIGHLIGHTTEXT`
+    pub on_marked: u32,
+}
+
+impl Theme {
+    const fn new([ground, text, marked, on_marked]: [u32; 4]) -> Self {
+        Self {
+            ground,
+            text,
+            marked,
+            on_marked,
+        }
+    }
+
+    /// The four that come with Windows 11, for tests.
+    pub const AQUATIC: Self = Self::new([0x202020, 0xffffff, 0x8ee3f0, 0x263b50]);
+    pub const DESERT: Self = Self::new([0xfffaef, 0x3d3d3d, 0x903909, 0xfff5e3]);
+    pub const DUSK: Self = Self::new([0x2d3236, 0xffffff, 0xa1bfde, 0x212d3b]);
+    pub const NIGHT_SKY: Self = Self::new([0x000000, 0xffffff, 0xd6b4fd, 0x2b2b2b]);
 }
 
 macro_rules! palette {
@@ -108,6 +140,8 @@ palette! {
     /// Around what the keyboard would press.
     focus: solid(0x2563eb), solid(0x7db0ff);
     selected: solid(0xdce8fe), solid(0x233a66);
+    /// Text and icons on `selected`.
+    on_selected: solid(0x18181b), solid(0xf4f4f6);
     error: solid(0xb3261e), solid(0xff8a80);
     /// For buttons that take something away.
     danger: solid(0xc62828), solid(0xc93a34);
@@ -117,5 +151,36 @@ palette! {
 impl Palette {
     pub const fn of(is_dark: bool) -> Self {
         if is_dark { DARK } else { LIGHT }
+    }
+
+    /// For a contrast theme of Windows, with only its own colors.
+    pub const fn of_theme(theme: Theme) -> Self {
+        let Theme {
+            ground,
+            text,
+            marked,
+            on_marked,
+        } = theme;
+        Self {
+            window: solid(ground),
+            list: solid(ground),
+            raised: solid(ground),
+            text: solid(text),
+            quiet: solid(text),
+            control: veil(text, 0.10),
+            hover: veil(text, 0.20),
+            line: solid(text),
+            edge: solid(text),
+            chosen: solid(ground),
+            accent: solid(marked),
+            on_accent: solid(on_marked),
+            knob: solid(ground),
+            focus: solid(marked),
+            selected: solid(marked),
+            on_selected: solid(on_marked),
+            error: solid(text),
+            danger: solid(marked),
+            good: solid(text),
+        }
     }
 }
