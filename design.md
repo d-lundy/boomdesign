@@ -66,9 +66,10 @@ Some people need the colors they chose in Windows. With a contrast theme, only i
 | gray | `disabled` |
 
 - On `selected`, everything is `on_selected`, also notes and icons.
-- Where someone is has to stand out: the menu item under the pointer or the keyboard, and the page that is
-  open in Settings, are `selected`.
-- Something that can't be used now has everything in `disabled`, also its `outline`, and no opacity.
+- Where someone is has to stand out: the menu item under the pointer or the keyboard, the page that is
+  open in Settings, and an icon button or tool that is on, are `selected`.
+- Something that can't be used now has everything in `disabled`, also its `outline`, and no opacity. A main
+  button loses its fill then, and looks like a gray one that can't be used.
 - The ring around what is filled with `accent`, `danger` or `selected` has two lines: `text` outside, and
   `on_selected` inside.
 - The brand gradient is `accent`. Kinds of files have no color of their own.
@@ -108,7 +109,8 @@ have 8.
 
 Every one has a role and a name for screen readers, can be reached with Tab and pressed with Return
 or Space, and shows its focus with a **2 px ring in `focus`** (`text` on the main button). The ring's
-place is always there, as a transparent border, so nothing moves.
+place is always there, as a transparent border, so nothing moves. An `outline` lies in the outer half of
+that place, and the ring covers it.
 
 | Control | Looks like |
 | --- | --- |
