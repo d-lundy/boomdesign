@@ -203,7 +203,7 @@ picture. Everything else is the same.
 
 ## Before a change is done
 
-1. Look at it in light and dark, and in the smallest window.
+1. Look at it in light and dark, in a dark and a light contrast theme, and in the smallest window.
 2. Go through it with only the keyboard. Is the ring always visible?
 3. No hex values, and no sizes that aren't above. `sizes_come_from_the_scheme` in each app tests most of it.
 4. Is there still only one main button?
