@@ -130,6 +130,7 @@ that place, and the ring covers it.
 | Part | Looks like |
 | --- | --- |
 | Bar | 52 high, `window`. It is also the title bar, so empty places move the window. On macOS, 86 px are free for the round buttons. Where you are is semibold; the way there is `quiet`. |
+| Row of tools | 40 high, `window`, right below the bar: icon buttons with their names in `BODY`, 6 px between icon and name, 4 px between buttons. What makes something new comes first, then a line, then what fits what is selected. It is never empty. Without room for the names, the icons stay and their tooltips say them. Everything in it is also in a menu. |
 | Window buttons | At the end of the bar, over everything, also over a sheet. Windows: 46 wide and as high as the bar, the system's own signs, `hover`, and `danger` for closing. Linux: 24 px circles in `control`, 36 apart, in the order the desktop says. In a window that isn't in front they are `quiet`. |
 | Edge of a Linux window | Corner 12, a `line`, shadow `lg`. The 12 px around it resize the window. None where the window touches the edge of the screen. |
 | Row | 34 high: 1 px space, 32 of highlight, corner 8. Tile 24 with a 16 icon, 8 px, name, then columns in `SMALL` and `quiet`. Numbers and dates are aligned right. |
