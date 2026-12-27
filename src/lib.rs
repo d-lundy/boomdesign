@@ -26,13 +26,15 @@ pub const CONTROL: f32 = 32.0;
 pub const SMALL_CONTROL: f32 = 24.0;
 pub const BAR: f32 = 52.0;
 
-/// Icons: next to small text, in controls, before a message, and in an empty place.
+/// Icons: next to small text, in controls, before a message or a tool in a list of tools, and in an
+/// empty place.
 pub const TINY_ICON: f32 = 12.0;
 pub const ICON: f32 = 16.0;
 pub const STATUS_ICON: f32 = 20.0;
 pub const EMPTY_ICON: f32 = 32.0;
 
-/// The space between and inside of things. 1 is for borders, and 6 only evens out a ring.
+/// The space between and inside of things. 1 is for borders and right beside them, and 6
+/// only evens out a ring.
 pub const SPACES: [f32; 9] = [1.0, 2.0, 4.0, 6.0, 8.0, 12.0, 16.0, 20.0, 24.0];
 
 /// How long a movement takes: only fading in, coming up, going to the side, and growing.

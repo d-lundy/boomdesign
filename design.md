@@ -82,10 +82,10 @@ Quiet text is `quiet` or `SMALL`, often both. Nothing is smaller than 12.
 
 | What | Values |
 | --- | --- |
-| Space | 1, 2, 4, 6, 8, 12, 16, 20, 24. 1 is only for borders, and 6 for evening out a 2 px ring. |
+| Space | 1, 2, 4, 6, 8, 12, 16, 20, 24. 1 is for borders and right beside them, and 6 for evening out a 2 px ring. |
 | Corners | `MARK_CORNER` 4 check marks · `INNER_CORNER` 6 what lies in a control, tiles, text buttons, tooltips · `CORNER` 8 buttons, fields, rows, menu items · `CARD_CORNER` 12 cards, menus, sheets, panels |
 | Heights | `CONTROL` 32 buttons, fields, choices · `SMALL_CONTROL` 24 text buttons · `BAR` 52 the bar at the top · menu item 28 · row 34 · column heads 28 |
-| Icons | `TINY_ICON` 12 in small text and check marks · `ICON` 16 in controls and tiles · `STATUS_ICON` 20 before a message · `EMPTY_ICON` 32 in an empty place |
+| Icons | `TINY_ICON` 12 in small text and check marks · `ICON` 16 in controls and tiles · `STATUS_ICON` 20 before a message and in a list of tools · `EMPTY_ICON` 32 in an empty place |
 | Shadows | `sm` the choice that is on, tooltips · `lg` menus and floating panels · `xl` sheets |
 
 **Everything lines up 16 px from the edge of the window**: titles, column heads, the tiles in rows,
@@ -126,7 +126,8 @@ place is always there, as a transparent border, so nothing moves.
 | Progress | 6 px, round, brand gradient on `control`. How far and how long at the right, in `SMALL` and `quiet`. |
 | Empty place | Icon 32 at 60%, a sentence in `quiet`, and a button if something can be done. |
 | Floating panel | `raised`, `line`, corner 12, 4 px inside, 2 px between buttons, shadow `lg`. |
-| Settings | Pages at the left on `window`, content on `list`. Groups are cards with a `line`; each row is at least 48 high and has its name, a `SMALL` note, and the control at the right. The version and updates are on the first page. |
+| Settings | Pages at the left on `window`, content on `list`. Groups are cards with a `line`; each row is at least 48 high and has its name, a `SMALL` note, and the control at the right. The version and updates are together in one place. |
+| List of tools | One card. Each row has the icon of the tool, `STATUS_ICON`, in `focus` when it is on and `quiet` when it is off; then 12 px, its name, a `SMALL` note, and a switch. |
 | Keys | Caps in `raised` with a `line`, corner 6, medium. |
 
 A tool that is on, in a floating panel, is filled with `control` and its icon is `accent` (`focus` in
