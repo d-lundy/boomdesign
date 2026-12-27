@@ -70,8 +70,9 @@ Some people need the colors they chose in Windows. With a contrast theme, only i
   open in Settings, and an icon button or tool that is on, are `selected`.
 - Something that can't be used now has everything in `disabled`, also its `outline`, and no opacity. A main
   button loses its fill then, and looks like a gray one that can't be used.
-- The ring around what is filled with `accent`, `danger` or `selected` has two lines: `text` outside, and
-  `on_selected` inside.
+- The ring around what is filled with `accent`, `danger` or `selected` has two lines: 2 px of `text` in its
+  usual place, and right inside of that 2 px of `on_selected` over the fill. Nothing moves.
+- Icons in `focus` are `on_selected` on something that is `selected`. Otherwise they disappear.
 - The brand gradient is `accent`. Kinds of files have no color of their own.
 - A place where files can be dropped is `selected` at 25%, so that what is on it can still be read.
 - A window follows at once when the theme changes.
