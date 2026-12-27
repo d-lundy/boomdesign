@@ -37,6 +37,7 @@ Use the role, never a hex value in a view.
 | `knob` | `ffffff` | `ffffff` | the knob of a switch |
 | `focus` | `2563eb` | `7db0ff` | the ring around what the keyboard would press |
 | `selected` | `dce8fe` | `233a66` | selected rows, and a place where files can be dropped |
+| `on_selected` | `18181b` | `f4f4f6` | text and icons on `selected`. Notes there stay `quiet` |
 | `error` | `b3261e` | `ff8a80` | text and icons that say what went wrong |
 | `danger` | `c62828` | `c93a34` | the main button when it takes something away |
 | `good` | `15803d` | `4ade80` | the icon of something that worked |
@@ -45,6 +46,24 @@ Use the role, never a hex value in a view.
 - Behind a sheet: black at 40%. Something that can't be used now: 40% opacity.
 - The brand gradient goes from `5b9bff` to `2360e0`. Only for the app icons, the mark in a title bar,
   the large tile on a start screen and progress. What lies on it is white.
+
+### Contrast themes of Windows
+
+Some people need the colors they chose in Windows. With a contrast theme, only its own colors are used:
+
+| From the theme | Roles |
+| --- | --- |
+| ground | `window`, `list`, `raised`, `chosen`, `knob` |
+| text | `text`, `quiet`, `line`, `edge`, `error`, `good` |
+| text at 10% | `control` |
+| text at 20% | `hover` |
+| marked | `accent`, `focus`, `selected`, `danger` |
+| on marked | `on_accent`, `on_selected` |
+
+- On `selected`, everything is `on_selected`, also notes and icons.
+- The brand gradient is `accent`. Kinds of files have no color of their own.
+- A place where files can be dropped is `selected` at 25%, so that what is on it can still be read.
+- A window follows at once when the theme changes.
 
 ## Text
 
@@ -146,8 +165,7 @@ Hover and focus change at once.
 ## Can everyone use it?
 
 - Text has a contrast of at least 4.5, and rings, field edges and status icons at least 3, on every
-  surface and in both looks. `everything_can_be_seen` in [tests/contrast.rs](tests/contrast.rs) checks it.
-- With a contrast theme of Windows, its own colors replace all of these.
+  surface and in both looks and in the contrast themes of Windows 11. `everything_can_be_seen` in [tests/contrast.rs](tests/contrast.rs) checks it.
 - Color never says something alone. There is always a word or an icon too.
 - Everything works with the keyboard. Tab stays inside a sheet or menu, and Escape closes it. What can be
   dragged can also be cut and pasted, or has a button.

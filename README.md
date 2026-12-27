@@ -10,7 +10,7 @@ Tests check that both have the same values and that everything has enough contra
 ## Use it
 
 ```toml
-boomdesign = { git = "https://github.com/d-lundy/boomdesign", tag = "v0.1.0" }
+boomdesign = { git = "https://github.com/d-lundy/boomdesign", tag = "v0.2.0" }
 ```
 
 ## Change it

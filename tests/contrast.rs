@@ -1,7 +1,7 @@
 //! Everything can be seen, as WCAG AA asks: a contrast of 4.5 for text, and 3 for what shows where
 //! something is.
 
-use boomdesign::{Color, DARK, LIGHT};
+use boomdesign::{Color, DARK, LIGHT, Palette, Theme};
 
 type Rgb = [f64; 3];
 
@@ -38,7 +38,14 @@ fn contrast_is_what_wcag_says() {
 #[test]
 fn everything_can_be_seen() {
     const NOTHING: Color = Color { rgb: 0, alpha: 0.0 };
-    for (look, c) in [("light", LIGHT), ("dark", DARK)] {
+    for (look, c) in [
+        ("light", LIGHT),
+        ("dark", DARK),
+        ("Aquatic", Palette::of_theme(Theme::AQUATIC)),
+        ("Desert", Palette::of_theme(Theme::DESERT)),
+        ("Dusk", Palette::of_theme(Theme::DUSK)),
+        ("Night sky", Palette::of_theme(Theme::NIGHT_SKY)),
+    ] {
         let check = |name: &str, top: Color, below: Rgb, least: f64| {
             let seen = contrast(over(top, below), below);
             assert!(seen >= least, "{name}, {look}: {seen}");
@@ -51,13 +58,20 @@ fn everything_can_be_seen() {
                 check("quiet", c.quiet, below, 4.5);
                 check("focus", c.focus, below, 3.0);
             }
+            if look != "light" && look != "dark" {
+                // A place where files can be dropped.
+                let drop = Color {
+                    alpha: 0.25,
+                    ..c.selected
+                };
+                check("text on drop", c.text, over(drop, surface), 4.5);
+            }
             check("error", c.error, surface, 4.5);
             check("good", c.good, surface, 3.0);
             check("edge", c.edge, surface, 3.0);
         }
         for (name, top, below, least) in [
-            ("text on selected", c.text, c.selected, 4.5),
-            ("quiet on selected", c.quiet, c.selected, 4.5),
+            ("on_selected on selected", c.on_selected, c.selected, 4.5),
             ("text on chosen", c.text, c.chosen, 4.5),
             ("on_accent on accent", c.on_accent, c.accent, 4.5),
             ("on_accent on danger", c.on_accent, c.danger, 4.5),
@@ -66,5 +80,9 @@ fn everything_can_be_seen() {
         ] {
             check(name, top, over(below, [0.0; 3]), least);
         }
+    }
+    for (c, look) in [(LIGHT, "light"), (DARK, "dark")] {
+        let seen = contrast(over(c.quiet, [0.0; 3]), over(c.selected, [0.0; 3]));
+        assert!(seen >= 4.5, "quiet on selected, {look}: {seen}");
     }
 }

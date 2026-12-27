@@ -1,6 +1,6 @@
 //! `design.md` and the code have the same values.
 
-use boomdesign::{self as design, Color, DARK, LIGHT, Palette};
+use boomdesign::{self as design, Color, DARK, LIGHT, Palette, Theme};
 
 const PAGE: &str = include_str!("../design.md");
 
@@ -42,6 +42,38 @@ fn colors() {
             assert_eq!(color(row[column]), really, "{}", row[0]);
         }
     }
+}
+
+#[test]
+fn contrast_themes() {
+    // Four that differ, so that none can be mistaken for another.
+    let palette = Palette::of_theme(Theme {
+        ground: 1,
+        text: 2,
+        marked: 3,
+        on_marked: 4,
+    });
+    let mut said = Vec::new();
+    for row in table("| From the theme | Roles |") {
+        let (from, alpha) = match row[0].split_once(" at ") {
+            Some((from, "10%")) => (from, 0.1),
+            Some((from, "20%")) => (from, 0.2),
+            Some(_) => panic!("{}", row[0]),
+            None => (row[0], 1.0),
+        };
+        let names = ["ground", "text", "marked", "on marked"];
+        let rgb = 1 + names.iter().position(|name| *name == from).unwrap() as u32;
+        let roles = row[1].split(", ").map(|role| role.trim_matches('`'));
+        said.extend(roles.map(|role| (role, Color { rgb, alpha })));
+    }
+    let mut really: Vec<_> = Palette::ROLES
+        .iter()
+        .copied()
+        .zip(palette.colors())
+        .collect();
+    said.sort_by_key(|(role, _)| *role);
+    really.sort_by_key(|(role, _)| *role);
+    assert_eq!(said, really);
 }
 
 #[test]
